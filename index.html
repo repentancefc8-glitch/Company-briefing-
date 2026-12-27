@@ -1,6 +1,813 @@
-<!doctype html><html><meta name="viewport" content="width=device-width"><meta charset="utf-8"><title>MIREVIX Executive Office</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080e1a;color:#e6eefb;font:16px/1.7 system-ui;background-image:radial-gradient(circle at 90% 0%,#30486b,transparent 40%)}main{max-width:1000px;margin:auto;padding:24px}header,nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}a{color:#bcd5fa}section{padding:32px 0;border-bottom:1px solid #35445e}h1{font-size:clamp(40px,8vw,76px);line-height:1.05}h2{font-size:32px}p{color:#b8c6dc}.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;min-height:65vh}.art{width:100%}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:linear-gradient(145deg,#233551,#101827);border:1px solid #405675;border-radius:18px;padding:22px}small{color:#b7c8e3}label{display:block;margin:18px 0}input,textarea{display:block;width:100%;padding:14px;background:#101c30;color:white;border:1px solid #597096;border-radius:8px;font:inherit}input[type=checkbox]{display:inline;width:auto}button,.cta{display:inline-block;padding:14px 24px;background:#dce8fa;color:#101827;border:0;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none}@media(max-width:650px){.hero{grid-template-columns:1fr}.art{max-width:300px}}
-</style><main><header><strong>◇ MIREVIX</strong><nav><a href="#brief">Briefing</a><a href="#role">Role</a><a href="#form">Acceptance</a></nav></header><section class="hero"><div><small>EXECUTIVE OFFICE / PRIVATE BRIEFING</small><h1>Leadership.<br>Refined.</h1><p>You are invited to review the proposed Vice Administrator appointment at MIREVIX Technologies.</p><a class="cta" href="#brief">Explore the briefing ↓</a></div><svg class="art" viewBox="0 0 400 400" role="img" aria-label="Original silver geometric emblem"><defs><linearGradient id="g"><stop stop-color="#f5f9ff"/><stop offset=".5" stop-color="#829abc"/><stop offset="1" stop-color="#e7f0ff"/></linearGradient></defs><circle cx="200" cy="200" r="165" fill="#172841" stroke="#4b658b" stroke-dasharray="2 8"/><path d="M65 275V125l135 105 135-105v150M100 275V180l100 78 100-78v95" fill="none" stroke="url(#g)" stroke-width="10" stroke-linejoin="round"/><text x="200" y="320" text-anchor="middle" fill="#c1d4f1" letter-spacing="7">MIREVIX</text></svg></section>
-<section id="brief"><small>01 / COMPANY INTELLIGENCE</small><h2>Ideas into experiences.</h2><p>MIREVIX Technologies is a developing technology ecosystem focused on refined digital experiences across artificial intelligence, web creation and connected workspaces.</p><div class="cards"><article class="card"><h3>Vision</h3><p>Build a connected ecosystem where ambitious ideas can grow.</p></article><article class="card"><h3>Mission</h3><p>Create useful digital products with thoughtful design and responsible execution.</p></article><article class="card"><h3>Values</h3><p>Integrity, curiosity, accountability, confidentiality and respect.</p></article><article class="card"><h3>AI MIREVIX</h3><p>Planned conversation, research, learning and creative tools.</p></article><article class="card"><h3>MIREVIX Web</h3><p>Planned website creation and visual editing tools.</p></article><article class="card"><h3>Connected workspace</h3><p>Shared accounts and coordinated experiences across future products.</p></article></div><p><small>Product descriptions summarize planned directions, not necessarily launched services.</small></p></section>
-<section id="role"><small>02 / LEADERSHIP MANDATE</small><h2>Vice Administrator</h2><p>The Vice Administrator supports the Administrator in coordinating operations, tracking agreed priorities and maintaining internal communication.</p><div class="cards"><article class="card"><h3>Administration</h3><p>Coordinate assigned tasks, records and meetings.</p></article><article class="card"><h3>Communication</h3><p>Share accurate updates and escalate unresolved issues.</p></article><article class="card"><h3>Accountability</h3><p>Protect company information and report progress honestly.</p></article><article class="card"><h3>Authority</h3><p>Use only authorized resources. Do not promise payments or make official commitments without approval.</p></article></div><h3>Reporting and appointment</h3><p>The role reports to the Administrator. Final responsibilities, availability, access and any compensation must be agreed separately. This briefing is not a finalized employment agreement.</p></section>
-<section id="form"><small>03 / EXECUTIVE CONFIRMATION</small><h2>Review and respond</h2><form id="f"><label>Full name<input name="name" required autocomplete="name"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>Phone (optional)<input name="phone" type="tel"></label><label>Department or area of interest<input name="department" required></label><label>Proposed start date<input name="date" type="date"></label><label>Availability or questions<textarea name="notes"></textarea></label><label><input type="checkbox" required> I have read the briefing and responsibilities.</label><label><input type="checkbox" required> I accept the proposed role, subject to final confirmation.</label><button>Prepare my response</button></form><div id="result" class="card" hidden><h3>Response prepared</h3><textarea id="output" rows="10" readonly></textarea><button id="copy">Copy response</button></div><p id="status" role="status"></p><small>This page does not send or store information. Send the prepared response privately to the Administrator. Never share passwords or identity numbers.</small></section><footer>◇ MIREVIX TECHNOLOGIES · Ideas into experiences.</footer></main><script>const f=document.getElementById('f'),o=document.getElementById('output'),r=document.getElementById('result'),s=document.getElementById('status');f.onsubmit=e=>{e.preventDefault();let d=new FormData(f);o.value=['MIREVIX Vice Administrator','Full name: '+d.get('name'),'Email: '+d.get('email'),'Phone: '+d.get('phone'),'Department: '+d.get('department'),'Start date: '+d.get('date'),'Notes: '+d.get('notes'),'Briefing read and proposed role accepted.'].join('\\n');r.hidden=false;s.textContent='Ready to copy and send privately.'};document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(o.value);s.textContent='Copied.'}catch{o.focus();o.select();s.textContent='Select and copy the text.'}};</script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIREVIX | Executive Office</title>
+
+<style>
+:root {
+    --bg:#111315;
+    --panel:#1c2023;
+    --line:#3b4145;
+    --text:#f5f3ee;
+    --muted:#aeb5b9;
+    --gold:#d9c6a1;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.7 Arial,sans-serif;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#111315f2;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--line);
+}
+
+.navigation{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-weight:bold;
+    letter-spacing:5px;
+    font-size:20px;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:13px;
+}
+
+nav a:hover{color:var(--gold)}
+
+.progress-track{
+    height:3px;
+    background:#272a2c;
+}
+
+#progress{
+    width:0;
+    height:100%;
+    background:var(--gold);
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:0 25px;
+}
+
+section{
+    padding:65px 0;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:85px;
+}
+
+.hero{
+    min-height:75vh;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:40px;
+    align-items:center;
+}
+
+.eyebrow{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+h1,h2,h3{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    line-height:1.15;
+}
+
+h1{
+    font-size:clamp(48px,8vw,90px);
+    margin:22px 0;
+}
+
+h2{
+    font-size:clamp(32px,5vw,50px);
+    margin:12px 0 28px;
+}
+
+h3{font-size:23px}
+
+p{color:var(--muted)}
+
+.hero-art{
+    min-height:400px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--line);
+    background:radial-gradient(
+        ellipse at center,
+        #51483a,
+        #272726,
+        #151719
+    );
+    position:relative;
+}
+
+.monogram{
+    font:italic 180px Georgia,serif;
+    color:var(--gold);
+    text-shadow:0 15px 35px #000;
+}
+
+.art-caption{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.button{
+    display:inline-block;
+    background:var(--gold);
+    color:#171717;
+    padding:14px 25px;
+    border:0;
+    text-decoration:none;
+    font:inherit;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,minmax(240px,1fr)
+    );
+    gap:16px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:25px;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+}
+
+.number{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.product-art{
+    height:120px;
+    display:grid;
+    place-items:center;
+    margin-bottom:20px;
+    background:linear-gradient(
+        135deg,#3b352d,#191b1d
+    );
+    color:var(--gold);
+    font:italic 55px Georgia,serif;
+}
+
+.structure{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.structure-item{
+    border-left:2px solid var(--gold);
+    padding:15px;
+}
+
+details{
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+}
+
+summary{
+    cursor:pointer;
+    font-weight:bold;
+}
+
+label{
+    display:block;
+    margin:18px 0;
+}
+
+input,textarea{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin-top:7px;
+    background:#101112;
+    color:white;
+    border:1px solid #505257;
+    font:inherit;
+}
+
+input[type=checkbox]{
+    display:inline;
+    width:auto;
+    accent-color:var(--gold);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+#result{margin-top:25px}
+
+[hidden]{display:none!important}
+
+footer{
+    padding:35px 0;
+    color:var(--muted);
+}
+
+@media(max-width:700px){
+    .hero{
+        grid-template-columns:1fr;
+        padding:45px 0;
+    }
+
+    .hero-art{min-height:280px}
+
+    .monogram{font-size:120px}
+
+    .structure,.form-grid{
+        grid-template-columns:1fr;
+    }
+
+    nav{gap:10px}
+
+    nav a{font-size:11px}
+
+    section{padding:45px 0}
+
+    .navigation{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navigation">
+        <div class="logo">MIREVIX.</div>
+
+        <nav>
+            <a href="#company">Company</a>
+            <a href="#products">Products</a>
+            <a href="#role">Role</a>
+            <a href="#acceptance">Acceptance</a>
+        </nav>
+    </div>
+
+    <div class="progress-track">
+        <div id="progress"></div>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">
+            Executive Office / Appointment Briefing
+        </div>
+
+        <h1>Leadership.<br>Refined.</h1>
+
+        <p>
+            Welcome to the MIREVIX Technologies
+            executive appointment experience.
+        </p>
+
+        <p>
+            Discover our corporate direction,
+            product ecosystem, professional
+            standards and proposed Vice
+            Administrator appointment.
+        </p>
+
+        <a class="button" href="#company">
+            Begin Executive Briefing ↓
+        </a>
+    </div>
+
+    <div class="hero-art">
+        <div class="monogram">M.</div>
+
+        <div class="art-caption">
+            MIREVIX TECHNOLOGIES
+        </div>
+    </div>
+</section>
+
+<section id="company">
+    <div class="eyebrow">
+        01 / Corporate Identity
+    </div>
+
+    <h2>Ideas into experiences.</h2>
+
+    <p>
+        MIREVIX Technologies is a developing
+        digital technology ecosystem focused
+        on innovation, refined experiences
+        and purposeful technological solutions.
+    </p>
+
+    <div class="cards">
+        <article class="card">
+            <span class="number">01</span>
+            <h3>Our Vision</h3>
+            <p>
+                Build a connected ecosystem where
+                ambitious ideas can grow.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">02</span>
+            <h3>Our Mission</h3>
+            <p>
+                Create useful digital products
+                through thoughtful design and
+                responsible execution.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">03</span>
+            <h3>Our Values</h3>
+            <p>
+                Integrity, innovation, curiosity,
+                accountability, confidentiality
+                and respect.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section id="products">
+    <div class="eyebrow">
+        02 / Product Ecosystem
+    </div>
+
+    <h2>One direction. Multiple experiences.</h2>
+
+    <div class="cards">
+        <article class="card">
+            <div class="product-art">AI.</div>
+            <h3>AI MIREVIX</h3>
+            <p>
+                Planned artificial intelligence
+                tools for conversation, research,
+                learning, creative work and
+                productivity.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="product-art">W.</div>
+            <h3>MIREVIX Web</h3>
+            <p>
+                Planned website creation,
+                visual editing and publishing
+                solutions.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="product-art">M.</div>
+            <h3>Connected Workspace</h3>
+            <p>
+                A shared account experience
+                across future MIREVIX products.
+            </p>
+        </article>
+    </div>
+
+    <p>
+        These descriptions represent planned
+        product directions, not a claim that
+        all services have already launched.
+    </p>
+</section>
+
+<section id="role">
+    <div class="eyebrow">
+        03 / Executive Appointment
+    </div>
+
+    <h2>Vice Administrator.</h2>
+
+    <p>
+        The Vice Administrator supports the
+        Administrator in coordinating company
+        activities, maintaining organized
+        operations and ensuring effective
+        internal communication.
+    </p>
+
+    <div class="cards">
+        <article class="card">
+            <span class="number">01</span>
+            <h3>Administration</h3>
+            <p>
+                Coordinate assigned tasks,
+                organize records and support
+                administrative activities.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">02</span>
+            <h3>Communication</h3>
+            <p>
+                Maintain professional
+                communication and provide
+                accurate progress updates.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">03</span>
+            <h3>Accountability</h3>
+            <p>
+                Monitor assigned responsibilities
+                and report challenges honestly.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">04</span>
+            <h3>Confidentiality</h3>
+            <p>
+                Protect non-public information
+                and authorized company resources.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">05</span>
+            <h3>Team Coordination</h3>
+            <p>
+                Support collaboration between
+                authorized team members.
+            </p>
+        </article>
+
+        <article class="card">
+            <span class="number">06</span>
+            <h3>Decision Authority</h3>
+            <p>
+                Act within approved authority.
+                Financial commitments and
+                official agreements require
+                prior authorization.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section>
+    <div class="eyebrow">
+        04 / Organizational Structure
+    </div>
+
+    <h2>Leadership and reporting.</h2>
+
+    <div class="structure">
+        <div class="structure-item">
+            <span class="number">LEVEL 01</span>
+            <h3>Administrator</h3>
+            <p>
+                Assigns priorities, approves
+                decisions and oversees operations.
+            </p>
+        </div>
+
+        <div class="structure-item">
+            <span class="number">LEVEL 02</span>
+            <h3>Vice Administrator</h3>
+            <p>
+                Coordinates assigned work and
+                reports progress to the
+                Administrator.
+            </p>
+        </div>
+
+        <div class="structure-item">
+            <span class="number">LEVEL 03</span>
+            <h3>Authorized Team</h3>
+            <p>
+                Collaborates within approved
+                responsibilities and permissions.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="eyebrow">
+        05 / Executive Standards
+    </div>
+
+    <h2>Trust is operational.</h2>
+
+    <details>
+        <summary>Professional Conduct</summary>
+        <p>
+            Executive personnel are expected
+            to communicate respectfully,
+            maintain integrity and represent
+            the organization responsibly.
+        </p>
+    </details>
+
+    <details>
+        <summary>Confidentiality and Privacy</summary>
+        <p>
+            Non-public information must remain
+            protected. Personal information
+            should only be shared when necessary.
+        </p>
+    </details>
+
+    <details>
+        <summary>Digital Resource Protection</summary>
+        <p>
+            Company accounts, files and
+            administrative resources must
+            only be accessed with permission.
+            Passwords must never be shared.
+        </p>
+    </details>
+
+    <details>
+        <summary>Authority and Limitations</summary>
+        <p>
+            The Vice Administrator must not
+            independently approve financial
+            commitments, official contracts
+            or company-wide policy changes.
+        </p>
+    </details>
+
+    <details>
+        <summary>Appointment Confirmation</summary>
+        <p>
+            Final responsibilities, access,
+            availability and any compensation
+            must be agreed separately.
+            This briefing is not a finalized
+            employment agreement.
+        </p>
+    </details>
+</section>
+
+<section id="acceptance">
+    <div class="eyebrow">
+        06 / Appointment Confirmation
+    </div>
+
+    <h2>Review and respond.</h2>
+
+    <p>
+        Complete the information below
+        after reviewing the briefing.
+    </p>
+
+    <form id="appointmentForm">
+
+        <div class="form-grid">
+            <label>
+                Full Name
+                <input
+                    name="fullName"
+                    autocomplete="name"
+                    required
+                >
+            </label>
+
+            <label>
+                Email Address
+                <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Phone Number (Optional)
+                <input
+                    type="tel"
+                    name="phone"
+                >
+            </label>
+
+            <label>
+                Area of Interest
+                <input
+                    name="department"
+                    required
+                >
+            </label>
+
+            <label>
+                Proposed Start Date
+                <input
+                    type="date"
+                    name="startDate"
+                >
+            </label>
+        </div>
+
+        <label>
+            Availability or Additional Questions
+            <textarea
+                name="notes"
+                rows="5"
+            ></textarea>
+        </label>
+
+        <label>
+            <input type="checkbox" required>
+            I have read and understood the
+            company briefing and responsibilities.
+        </label>
+
+        <label>
+            <input type="checkbox" required>
+            I accept the proposed Vice
+            Administrator role, subject to
+            final confirmation.
+        </label>
+
+        <button class="button" type="submit">
+            Prepare Appointment Response
+        </button>
+    </form>
+
+    <div id="result" class="card" hidden>
+        <div class="eyebrow">
+            Response Prepared
+        </div>
+
+        <h3>Appointment information</h3>
+
+        <textarea
+            id="output"
+            rows="12"
+            readonly
+        ></textarea>
+
+        <br>
+
+        <button class="button" id="copyButton">
+            Copy Appointment Information
+        </button>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <p>
+        This webpage does not automatically
+        send or store personal information.
+        Send the prepared response privately
+        to the Administrator.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">MIREVIX.</div>
+
+    <p>
+        MIREVIX TECHNOLOGIES<br>
+        Executive Office<br>
+        Ideas into experiences.
+    </p>
+</footer>
+
+</main>
+
+<script>
+const progressBar =
+    document.getElementById("progress");
+
+function updateProgress() {
+    const maximum =
+        document.documentElement.scrollHeight
+        - window.innerHeight;
+
+    const percentage =
+        maximum > 0
+        ? (window.scrollY / maximum) * 100
+        : 0;
+
+    progressBar.style.width =
+        percentage + "%";
+}
+
+window.addEventListener("scroll", updateProgress);
+window.addEventListener("resize", updateProgress);
+
+updateProgress();
+
+const form =
+    document.getElementById("appointmentForm");
+
+const output =
+    document.getElementById("output");
+
+const result =
+    document.getElementById("result");
+
+const status =
+    document.getElementById("status");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const data = new FormData(form);
+
+    output.value = [
+        "MIREVIX TECHNOLOGIES",
+        "VICE ADMINISTRATOR APPOINTMENT",
+        "",
+        "Full Name: " + data.get("fullName"),
+        "Email: " + data.get("email"),
+        "Phone: " + (data.get("phone") || "Not provided"),
+        "Area of Interest: " + data.get("department"),
+        "Proposed Start Date: " + (data.get("startDate") || "Not specified"),
+        "Additional Notes: " + (data.get("notes") || "None"),
+        "",
+        "I confirm that I have read the briefing.",
+        "I accept the proposed role subject to final confirmation."
+    ].join("\n");
+
+    result.hidden = false;
+
+    status.textContent =
+        "Your appointment response is ready.";
+});
+
+document.getElementById("copyButton")
+    .addEventListener("click", async function() {
+        try {
+            await navigator.clipboard.writeText(
+                output.value
+            );
+
+            status.textContent =
+                "Appointment information copied.";
+        } catch (error) {
+            output.focus();
+            output.select();
+
+            status.textContent =
+                "Select and copy the prepared text.";
+        }
+    });
+</script>
+
+</body>
+</html>
